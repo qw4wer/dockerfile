@@ -7,7 +7,7 @@ services:
     ports:
       - "6060:6060"
     volumes:
-      - /data/docker-data/hermes-studio:/home/agent/.hermes
+      - /data/docker-data/hermes-studio:/home/agent
     environment:
       - PORT=6060
       - BIND_HOST=0.0.0.0
