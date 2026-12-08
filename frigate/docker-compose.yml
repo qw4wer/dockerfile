@@ -1,0 +1,34 @@
+services:
+  frigate:
+    container_name: frigate
+    privileged: true # This may not be necessary for all setups
+    restart: unless-stopped
+    stop_grace_period: 30s # Allow enough time to shut down the various services
+    image: ghcr.io/blakeblackshear/frigate:stable-rk
+    shm_size: "128mb" # Update for your cameras based on SHM calculation
+    security_opt:
+      - apparmor=unconfined
+      - systempaths=unconfined
+    devices:
+      - /dev/dma_heap # Rockchip DMA heap
+      - /dev/rga # Rockchip RGA
+      - /dev/mpp_service # Rockchip MPP service
+      - /dev/dri # Intel/AMD GPU hardware acceleration
+    volumes:
+      - /etc/localtime:/etc/localtime:ro # Sync host time
+      - /data/docker-data/frigate/config:/config # Config file directory
+      - /data/docker-data/frigate/storage:/media/frigate # Recording storage directory
+      - type: tmpfs # 1GB in-memory filesystem for recording segment storage
+        target: /tmp/cache
+        tmpfs:
+          size: 1000000000
+      - /sys/:/sys/:ro # Rockchip system info
+    ports:
+      - "1984:1984" # Go2RTC Web UI
+      - "8554:8554" # Access RTSP feeds from go2rtc
+      - "8971:8971" # Authenticated UI and API access (default HTTPS)
+      - "8555:8555" # WebRTC over TCP
+      - "8555:8555/udp" # WebRTC over UDP
+    environment:
+      FRIGATE_RTSP_PASSWORD: "${FRIGATE_RTSP_PASSWORD}" # RTSP password — change to your own
+      TZ: "Asia/Shanghai" # Timezone
