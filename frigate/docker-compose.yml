@@ -6,7 +6,7 @@ services:
     restart: unless-stopped
     stop_grace_period: 30s # Allow enough time to shut down the various services
     image: ghcr.io/blakeblackshear/frigate:stable-rk
-    shm_size: "128mb" # Update for your cameras based on SHM calculation
+    shm_size: "512mb" # Update for your cameras based on SHM calculation
     security_opt:
       - apparmor=unconfined
       - systempaths=unconfined
