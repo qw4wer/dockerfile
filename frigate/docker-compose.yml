@@ -1,5 +1,6 @@
 services:
   frigate:
+    network_mode: host
     container_name: frigate
     privileged: true # This may not be necessary for all setups
     restart: unless-stopped
